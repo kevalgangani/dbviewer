@@ -7,7 +7,7 @@ import * as vscode from 'vscode';
 import type { DataStudioApi } from '../../src/extension';
 import type { PdfViewerStatus } from '../../src/features/pdfViewer/page';
 import { DEFAULT_PDF_VIEW } from '../../src/shared/pdfViewerProtocol';
-import { makePdf, numberedPages } from '../helpers/pdf';
+import { lockedPdf, makePdf, numberedPages } from '../helpers/pdf';
 
 export function definePdfViewerTests(api: () => Promise<DataStudioApi>): void {
   suite('PDF files from the Explorer', function () {
@@ -58,7 +58,7 @@ export function definePdfViewerTests(api: () => Promise<DataStudioApi>): void {
 
     test('asks for the password of a protected file', async () => {
       const path = join(dir, 'locked.pdf');
-      writeFileSync(path, makePdf(numberedPages(1), { password: 'open sesame' }));
+      writeFileSync(path, lockedPdf());
       await open(path);
       await viewer('the question', path, (s) => s.shown?.phase === 'password');
     });
