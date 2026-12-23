@@ -28,16 +28,35 @@ function nullText(): string {
 /** Page shell for the shared React bundle, locked down with a nonce-based CSP. */
 export function renderHtml(webview: vscode.Webview, extensionUri: vscode.Uri, kind: WebviewKind): string {
   const nonce = randomBytes(16).toString('base64');
-  const script = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'dist', 'webview.js'));
-  const style = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'dist', 'webview.css'));
-  const csp = [
-    "default-src 'none'",
-    `style-src ${webview.cspSource} 'nonce-${nonce}'`,
+  return pageShell(webview, extensionUri, 'webview', nonce, kind, [
     `script-src 'nonce-${nonce}'`,
     `font-src ${webview.cspSource}`,
     // The ER diagram draws its SVG export onto a canvas through a data: image to save it as PNG.
     'img-src data:',
-  ].join('; ');
+  ]);
+}
+
+/**
+ * Page shell for the PDF viewer, which has its own bundle so that other pages don't load the PDF engine.
+ * The engine needs more than the other pages: background workers (VS Code only allows them from blob: URLs),
+ * WebAssembly for some image formats, and its fonts and character maps from dist/pdfjs.
+ */
+export function renderPdfHtml(webview: vscode.Webview, extensionUri: vscode.Uri): string {
+  const nonce = randomBytes(16).toString('base64');
+  return pageShell(webview, extensionUri, 'pdf', nonce, 'pdfViewer', [
+    `script-src 'nonce-${nonce}' 'wasm-unsafe-eval' blob:`,
+    'worker-src blob:',
+    `connect-src ${webview.cspSource}`,
+    `font-src ${webview.cspSource} data: blob:`,
+    `img-src ${webview.cspSource} data: blob:`,
+  ]);
+}
+
+function pageShell(webview: vscode.Webview, extensionUri: vscode.Uri, bundle: 'webview' | 'pdf', nonce: string, kind: WebviewKind | 'pdfViewer', policy: readonly string[]): string {
+  const inDist = (name: string): vscode.Uri => webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'dist', name));
+  const script = inDist(`${bundle}.js`);
+  const style = inDist(`${bundle}.css`);
+  const csp = ["default-src 'none'", `style-src ${webview.cspSource} 'nonce-${nonce}'`, ...policy].join('; ');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,7 +65,7 @@ export function renderHtml(webview: vscode.Webview, extensionUri: vscode.Uri, ki
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${style}">
 </head>
-<body data-kind="${kind}" data-nonce="${nonce}" data-null-text="${escapeAttribute(nullText())}">
+<body data-kind="${kind}" data-nonce="${nonce}" data-null-text="${escapeAttribute(nullText())}"${bundle === 'pdf' ? ` data-assets="${inDist('pdfjs')}"` : ''}>
 <div id="root"></div>
 <script nonce="${nonce}" src="${script}"></script>
 </body>

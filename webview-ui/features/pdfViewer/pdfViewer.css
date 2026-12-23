@@ -1,0 +1,38 @@
+.pdf-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.pdf-pages { flex: 1; min-width: 0; position: relative; background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); }
+/* The PDF engine needs an absolutely positioned scroller. */
+.pdf-scroll { position: absolute; inset: 0; overflow: auto; outline: none; }
+/* Mantine sizes every element including its border, which the engine doesn't expect: its text would not lie on the drawing. */
+:where(.pdfViewer, .pdfViewer *, .pdfViewer *::before, .pdfViewer *::after) { box-sizing: content-box; }
+.pdf-pages.hand .pdf-scroll { cursor: grab; user-select: none; }
+.pdf-pages.hand .pdf-scroll:active { cursor: grabbing; }
+.pdf-pages.hand .textLayer { pointer-events: none; }
+.pdf-pages.dark canvas { filter: invert(0.92) hue-rotate(180deg); }
+.pdf-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--vscode-editor-background); }
+
+.pdf-sidebar { width: 190px; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid var(--vscode-panel-border); }
+.pdf-thumbnails, .pdf-contents { flex: 1; min-height: 0; overflow: auto; }
+.pdf-thumbnail {
+  position: absolute; left: 0; right: 0; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.pdf-thumbnail:hover { background: var(--vscode-list-hoverBackground); }
+.pdf-thumbnail[aria-current] { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.pdf-thumbnail:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+.pdf-thumbnail-box { width: 124px; height: 152px; display: flex; align-items: center; justify-content: center; }
+.pdf-thumbnail-box canvas { background: #fff; box-shadow: 0 0 0 1px var(--vscode-panel-border); }
+
+.pdf-outline { list-style: none; margin: 0; padding: 0; }
+.pdf-outline-row { display: flex; align-items: center; min-height: 24px; padding-right: 8px; }
+.pdf-outline-row:hover { background: var(--vscode-list-hoverBackground); }
+.pdf-outline-row > .mantine-ActionIcon-root, .pdf-outline-gap { width: 20px; flex-shrink: 0; }
+.pdf-outline-row > button:not(.mantine-ActionIcon-root), .pdf-outline-row > a {
+  flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.pdf-details { margin: 0; display: grid; gap: 6px; }
+.pdf-details > div { display: grid; grid-template-columns: 130px 1fr; }
+.pdf-details dt { color: var(--vscode-descriptionForeground); }
+.pdf-details dd { margin: 0; overflow-wrap: anywhere; user-select: text; }
+.pdf-table-preview { max-height: 50vh; overflow: auto; }

@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import * as vscode from 'vscode';
 import type { CsvFileInfo, CsvHostMessage, CsvOptions, CsvPage, CsvQuery, CsvWebviewMessage } from '../../shared/csvViewerProtocol';
@@ -7,6 +7,7 @@ import { log } from '../../util/log';
 import { bindFeaturePanel, copyToClipboard, renderHtml, webviewOptions } from '../../webview/html';
 import type { FeatureContext } from '../context';
 import { fileSystemMessage } from '../openedFiles/errors';
+import { fileFacts, watchFile } from '../openedFiles/watchFile';
 import { CsvDocument, CsvFormatError, MAX_COLUMNS } from './document';
 import { readText } from './encoding';
 import { readOptions, readQuery } from './messages';
@@ -14,10 +15,6 @@ import { CsvQueryError, CsvRows } from './paging';
 
 /** The whole file is held in memory. */
 export const MAX_FILE_BYTES = 500 * 1024 * 1024;
-/** Programs often write a file in several steps. */
-const CHANGE_DELAY_MS = 300;
-/** How often a visible tab compares the file with what it read. */
-const CHECK_INTERVAL_MS = 2000;
 
 const FIRST_PAGE: CsvQuery = { offset: 0, search: '', sort: null };
 
@@ -40,7 +37,6 @@ export class CsvViewerPage {
   private page: CsvPage | undefined;
   private failure: string | undefined;
   private options: CsvOptions = { hasHeader: true, delimiter: 'auto' };
-  private changeTimer: NodeJS.Timeout | undefined;
   /** The rows the user asked for last, also when they are not shown yet. */
   private wanted: CsvQuery = FIRST_PAGE;
   /** A newer load or the close of the tab ends a load, and any query on the rows read before. */
@@ -61,7 +57,7 @@ export class CsvViewerPage {
     panel.webview.html = renderHtml(panel.webview, ctx.extensionUri, 'csvViewer');
     const binding = bindFeaturePanel<CsvWebviewMessage, CsvHostMessage>(panel, (message) => this.handle(message));
     this.post = binding.post;
-    this.disposables.push(binding.disposable, this.watchFile(panel));
+    this.disposables.push(binding.disposable, watchFile(panel, uri, () => void this.loadIfChanged()));
     panel.onDidDispose(() => this.dispose());
   }
 
@@ -71,7 +67,6 @@ export class CsvViewerPage {
 
   private dispose(): void {
     this.loads += 1;
-    clearTimeout(this.changeTimer);
     this.rows = undefined;
     this.disposables.forEach((d) => d.dispose());
   }
@@ -84,41 +79,13 @@ export class CsvViewerPage {
     return this.uri.scheme === 'file' && /\.[ct]sv$/i.test(this.uri.path);
   }
 
-  /**
-   * Shows changes made to the file in an editor or by another program. VS Code reports them quickly, but not
-   * those from before its watcher has started, nor on some network drives. So a visible tab also looks itself.
-   */
-  private watchFile(panel: vscode.WebviewPanel): vscode.Disposable {
-    // Every file of the folder, because the name can contain characters with a meaning in patterns.
-    const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(vscode.Uri.joinPath(this.uri, '..'), '*'), false, false, true);
-    const changed = (uri: vscode.Uri): void => {
-      if (uri.toString() !== this.uri.toString()) return;
-      clearTimeout(this.changeTimer);
-      this.changeTimer = setTimeout(() => void this.loadIfChanged(), CHANGE_DELAY_MS);
-    };
-    watcher.onDidChange(changed);
-    watcher.onDidCreate(changed);
-    const timer = setInterval(() => {
-      if (panel.visible) void this.loadIfChanged();
-    }, CHECK_INTERVAL_MS);
-    return vscode.Disposable.from(watcher, { dispose: () => clearInterval(timer) });
-  }
-
   private async loadIfChanged(): Promise<void> {
     // A file that keeps growing would otherwise never finish loading; the next check sees the change.
     if (this.loading) return;
     const { loads } = this;
-    const now = await this.fileFacts().catch(() => undefined);
+    const now = await fileFacts(this.uri).catch(() => undefined);
     // Without a file, the rows read before stay.
     if (now && now.version !== this.loadedVersion && loads === this.loads) await this.load();
-  }
-
-  private async fileFacts(): Promise<{ readonly size: number; readonly version: string }> {
-    const { size, time } =
-      this.uri.scheme === 'file'
-        ? await stat(this.uri.fsPath).then((facts) => ({ size: facts.size, time: facts.mtimeMs }))
-        : await vscode.workspace.fs.stat(this.uri).then((facts) => ({ size: facts.size, time: facts.mtime }));
-    return { size, version: `${time}:${size}` };
   }
 
   /** Reads the file again and shows the same rows as before where possible. */
@@ -162,7 +129,7 @@ export class CsvViewerPage {
   private async readBytes(): Promise<Buffer> {
     this.loadedVersion = undefined;
     // From before reading: a change during it must count as a later one.
-    const { size, version } = await this.fileFacts();
+    const { size, version } = await fileFacts(this.uri);
     this.loadedVersion = version;
     if (size > MAX_FILE_BYTES) {
       const megabytes = (n: number): string => `${Math.round(n / (1024 * 1024)).toLocaleString('en-US')} MB`;

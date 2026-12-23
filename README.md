@@ -60,6 +60,17 @@ Passwords, SSH passwords and key passphrases are stored in VS Code's SecretStora
 - The viewer never changes the file. **Edit as text** switches to the text editor, whose title bar has a button to come back. The table follows changes saved to the file, and diffs in Git stay text.
 - To keep opening CSV files as text, add this to your settings: `"workbench.editorAssociations": { "*.csv": "default" }`.
 
+### PDF files
+- **Click a `.pdf` file in the Explorer** to read it. No connection is created, nothing is downloaded, and the file is never changed.
+- **Sidebar** with small page previews, and the table of contents if the PDF has one.
+- **Zoom** with the buttons, Cmd/Ctrl with `+`, `-` or the mouse wheel, or by pinching; fit the width or the whole page; rotate; two pages side by side; dark pages; drag to move the page.
+- **Find** (Cmd/Ctrl+F) with match case and whole words, select and copy text, and follow links.
+- **Tables on this page…** (⋯ menu) turns a table into CSV that you can save or copy. PDFs don't store rows and columns, so these are worked out from where the text is: check them first. **Save this page as an image…** writes a PNG.
+- **Print in your PDF app** opens the file in the program your computer uses for PDFs, because VS Code can't print. It is not shown in remote windows.
+- Password-protected PDFs ask for their password, which is never saved. Each file opens at the page and zoom you left it at, and follows changes saved to it, which suits LaTeX and other generated PDFs.
+- Only the pages near the visible one are drawn, and parsing runs in the background, so long documents stay quick.
+- If another extension also opens PDFs, VS Code asks which one to use. To choose Data Studio for good, add this to your settings: `"workbench.editorAssociations": { "*.pdf": "dataStudio.pdfViewer" }`.
+
 ### DuckDB and data files
 - **Click a Parquet file in the Explorer** (`.parquet`) and it opens in Data Studio: path and size, number of rows and row groups, compression, the program that wrote it, the first rows, and the schema with each column's type, nulls and compressed size. All but the first rows comes from the file's metadata, so a file of several gigabytes opens as fast as a small one. **New query** opens a SQL editor with a query on the file, **Open data** the table grid with sorting, filters and paging, and **Export…** writes it in another format. `.duckdb` and `.ddb` files open with their tables and views.
 - **Query with DuckDB** (Explorer context menu) on a `.parquet`, `.csv`, `.tsv`, `.json`, `.jsonl` or `.ndjson` file opens a SQL editor with a query on it. This is separate from clicking a CSV file, which needs no connection, and JSON files keep opening in the text editor.
@@ -223,6 +234,7 @@ DuckDB databases and Parquet, CSV and JSON files need [DuckDB](https://duckdb.or
 ## Known limits
 
 - SQLite runs through sql.js (WebAssembly), so the whole file is loaded into memory; it suits files up to a few hundred MB. If another program changes the file while it is open, Data Studio refuses to overwrite it and reloads the file instead.
+- The PDF viewer reads the whole file into memory, and opens files of up to 500 MB. A file of several hundred MB can use a few times its size while it is open. It doesn't edit, sign or fill in PDFs, and scanned pages have no text to find, copy or read tables from.
 - SQLite statements run inside the extension and cannot be cancelled or timed out.
 - Each connection runs one operation at a time, so a long query delays other tabs on the same connection. Cancel it from the results tab.
 - The concurrent-change check compares the loaded values of the cells you changed. Only columns whose values compare exactly are checked: integers, exact decimals, text, UUIDs, booleans, enums and date/time types. Other columns are skipped, such as floating-point, JSON, arrays, interval, bit, geometry, binary and custom types. Edits to them are applied as long as the row still exists.
