@@ -216,8 +216,8 @@ importers:
         specifier: ^9.9.1
         version: 9.9.1(@mantine/core@9.9.1(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tabler/icons-react':
-        specifier: ^3.57.0
-        version: 3.57.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
       '@types/mocha':
         specifier: ^10.0.10
         version: 10.0.10
@@ -225,8 +225,8 @@ importers:
         specifier: ^24.19.5
         version: 24.19.5
       '@types/papaparse':
-        specifier: ^5.5.2
-        version: 5.5.2
+        specifier: ^5.5.3
+        version: 5.5.3
       '@types/pg':
         specifier: ^8.23.1
         version: 8.23.1
@@ -273,11 +273,11 @@ importers:
         specifier: ^12.0.3
         version: 12.0.3
       mysql2:
-        specifier: ^3.26.6
-        version: 3.26.6(@types/node@24.19.5)
+        specifier: ^3.27.0
+        version: 3.27.0(@types/node@24.19.5)
       papaparse:
-        specifier: ^5.7.1
-        version: 5.7.1
+        specifier: ^5.7.2
+        version: 5.7.2
       pdfjs-dist:
         specifier: 6.5.438
         version: 6.5.438
@@ -976,13 +976,13 @@ packages:
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
 
-  '@tabler/icons-react@3.57.0':
-    resolution: {integrity: sha512-0qd1e536Ds01WW8ZzsCQKKVuDja0IRleJ7F5kCwu5sNOOBL/943K7hykKfJaYe6d5k1kwpRaZD3/0S1nAQuQPw==}
+  '@tabler/icons-react@3.60.0':
+    resolution: {integrity: sha512-A9FnJKTUQV76akd5hs+v6VdyJYa7fm6lJqzHAuRovCnB2a0S4F9CaM5awhazHiP9JSGk+hGHBj4WZs0X7g5MEQ==}
     peerDependencies:
       react: '>= 16'
 
-  '@tabler/icons@3.57.0':
-    resolution: {integrity: sha512-hopwQR9//iYIT/f6eyoDuXRkE2T9HuaX7EnAWytzEXlzCDll4OC676pPLiUsnNwg0WuLO1YHPvkUlDZ3wwE3Ow==}
+  '@tabler/icons@3.60.0':
+    resolution: {integrity: sha512-2oeGU2JMCYa8H4jBDmXYRywgKJokKq649wlYFK4M0u0yCYciPKNTujL8O+ENF/wIqviI3nECRvv9s5Yy7nrjhQ==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1047,8 +1047,8 @@ packages:
   '@types/node@24.19.5':
     resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
-  '@types/papaparse@5.5.2':
-    resolution: {integrity: sha512-gFnFp/JMzLHCwRf7tQHrNnfhN4eYBVYYI897CGX4MY1tzY9l2aLkVyx2IlKZ/SAqDbB3I1AOZW5gTMGGsqWliA==}
+  '@types/papaparse@5.5.3':
+    resolution: {integrity: sha512-sIPjMQNgLRk4ZaZHRDv89N9h3017DEVqSLqwjbkvh5Jdv+hgotdaT2U/wRSDbNCqWKOFm8pPWYPBJe3UaxV2mQ==}
 
   '@types/pg@8.23.1':
     resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
@@ -2005,8 +2005,8 @@ packages:
   mute-stream@0.0.8:
     resolution: {integrity: sha512-nnbWWOkoWyUsTjKrhgD0dcz22mdkSnpYqbEjIm2nhwhuxlSkpywJmBo8h0ZqJdkp73mb90SssHkN4rsRaBAfAA==}
 
-  mysql2@3.26.6:
-    resolution: {integrity: sha512-Yspjv8EiJ/L5e7F4I/bOGyMBr46WMRlEwouEBQPmZmGoYVwbAPLcgJC8ebULQ9kmTguLoB9YwKWGCTfJeDPg7g==}
+  mysql2@3.27.0:
+    resolution: {integrity: sha512-KpQtTHxL5zxnAgkxeTGxqD7IJozLIXleWLXw814ic07jY/+1N6r2CFjdvzdwGmN8hmKRbkFzWSPigEhpubliLw==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -2066,8 +2066,8 @@ packages:
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
 
-  papaparse@5.7.1:
-    resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
+  papaparse@5.7.2:
+    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
 
   parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
@@ -3196,12 +3196,12 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@tabler/icons-react@3.57.0(react@19.3.1)':
+  '@tabler/icons-react@3.60.0(react@19.3.1)':
     dependencies:
-      '@tabler/icons': 3.57.0
+      '@tabler/icons': 3.60.0
       react: 19.3.1
 
-  '@tabler/icons@3.57.0': {}
+  '@tabler/icons@3.60.0': {}
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3265,7 +3265,7 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/papaparse@5.5.2':
+  '@types/papaparse@5.5.3':
     dependencies:
       '@types/node': 24.19.5
 
@@ -4163,7 +4163,7 @@ snapshots:
 
   mute-stream@0.0.8: {}
 
-  mysql2@3.26.6(@types/node@24.19.5):
+  mysql2@3.27.0(@types/node@24.19.5):
     dependencies:
       '@types/node': 24.19.5
       aws-ssl-profiles: 1.1.2
@@ -4229,7 +4229,7 @@ snapshots:
 
   pako@1.0.11: {}
 
-  papaparse@5.7.1: {}
+  papaparse@5.7.2: {}
 
   parse5@8.1.1:
     dependencies:
