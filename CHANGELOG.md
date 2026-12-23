@@ -5,6 +5,8 @@ All notable changes to Data Studio are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
 ### Added
 - **PDF viewer**: clicking a `.pdf` file opens it, without a connection. It has page previews and the table of contents in a
   sidebar, zoom, rotation, two pages side by side, dark pages, search, text selection and links, and asks for the password
