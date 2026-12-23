@@ -12,6 +12,7 @@ import { register as registerBackup } from './backup';
 import { register as registerImport } from './import';
 import { register as registerMonitor } from './monitor';
 import { register as registerObjects } from './objects';
+import { register as registerPdfViewer } from './pdfViewer';
 import { register as registerResults } from './plan';
 import { register as registerQuery } from './query';
 import { register as registerRunToFile } from './runToFile';
@@ -37,4 +38,5 @@ export const FEATURES: readonly ((ctx: FeatureContext) => vscode.Disposable[])[]
   registerDuckDBEngine,
   registerDuckDbFiles,
   registerCsvViewer,
+  registerPdfViewer,
 ];

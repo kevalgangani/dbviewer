@@ -16,6 +16,7 @@ import type { ObjectUi } from '../../src/features/objects/ui';
 import { canonicalPath } from '../../src/features/openedFiles/paths';
 import type { FileOverviewStatus } from '../../src/features/openedFiles/fileOverview';
 import { defineCsvViewerTests } from './csvViewer';
+import { definePdfViewerTests } from './pdfViewer';
 import { defineDuckDbTests } from './duckdb';
 import { defineParquetTests } from './parquetFiles';
 
@@ -736,6 +737,7 @@ export function run(): Promise<void> {
   mocha.suite.emit('pre-require', globalThis, 'suite.js', mocha);
   defineTests();
   defineCsvViewerTests(api);
+  definePdfViewerTests(api);
   // Before the other DuckDB tests: it needs a window that has not loaded DuckDB yet.
   defineParquetTests(api);
   defineDuckDbTests(api);

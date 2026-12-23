@@ -20,6 +20,8 @@ import type { FeatureContext } from './features/context';
 import { FEATURES } from './features/registry';
 import { csvViewers } from './features/csvViewer';
 import type { CsvViewerStatus } from './features/csvViewer/page';
+import { pdfViewers } from './features/pdfViewer';
+import type { PdfViewerStatus } from './features/pdfViewer/page';
 import { duckDbFileOverviews } from './features/duckdbFiles';
 import type { FileOverviewStatus } from './features/openedFiles/fileOverview';
 import { sqliteFileOverviews } from './features/sqliteFiles';
@@ -60,6 +62,8 @@ export interface DataStudioApi {
   readonly duckdbFiles: { readonly overviews: () => readonly FileOverviewStatus[] };
   /** CSV files open in the CSV viewer. */
   readonly csvFiles: { readonly viewers: () => readonly CsvViewerStatus[] };
+  /** PDF files open in the PDF viewer. */
+  readonly pdfFiles: { readonly viewers: () => readonly PdfViewerStatus[] };
 }
 
 /** Wraps a command so failures show a message instead of disappearing. */
@@ -286,7 +290,7 @@ export function activate(extensionContext: vscode.ExtensionContext): DataStudioA
 
   if (extensionContext.extensionMode === vscode.ExtensionMode.Production) return undefined;
   return { store, manager: connections, editors, explorer, history, saved, transactions, shortcuts, dragAndDrop,
-    sqliteFiles: { overviews: sqliteFileOverviews }, duckdbFiles: { overviews: duckDbFileOverviews }, csvFiles: { viewers: csvViewers } };
+    sqliteFiles: { overviews: sqliteFileOverviews }, duckdbFiles: { overviews: duckDbFileOverviews }, csvFiles: { viewers: csvViewers }, pdfFiles: { viewers: pdfViewers } };
 }
 
 export async function deactivate(): Promise<void> {

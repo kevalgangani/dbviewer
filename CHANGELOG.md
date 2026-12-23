@@ -5,6 +5,13 @@ All notable changes to Data Studio are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **PDF viewer**: clicking a `.pdf` file opens it, without a connection. It has page previews and the table of contents in a
+  sidebar, zoom, rotation, two pages side by side, dark pages, search, text selection and links, and asks for the password
+  of protected files. Tables on a page can be saved as CSV, and a page as an image. Each file opens at the page you left it
+  at and follows changes saved to it. Only the pages near the visible one are drawn, so long documents stay quick.
+  If another extension also opens PDFs, VS Code asks which one to use.
+
 ## [1.4.2] - 2026-12-17
 
 ### Security
