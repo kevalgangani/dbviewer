@@ -5,6 +5,12 @@ All notable changes to Data Studio are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-23
+
+### Changed
+- Updated bundled libraries: the MySQL driver (mysql2 3.27.0), the CSV parser (papaparse 5.7.2), the SQL formatter
+  (sql-formatter 15.10.1, which now formats MySQL `FOR UPDATE` clauses properly) and the icons.
+
 ## [1.5.0] - 2026-12-23
 
 ### Added
@@ -202,7 +208,8 @@ First public release: a free, open-source database client for VS Code.
   parameter prompt, which now also shows a type written next to a parameter (`$1::int`, `CAST(? AS DATE)`).
 - Connections in the explorer show their database's logo (PostgreSQL, MySQL, SQLite), in full colour when connected and faded when not.
 
-[Unreleased]: https://github.com/kevalgangani/dbviewer/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/kevalgangani/dbviewer/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/kevalgangani/dbviewer/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/kevalgangani/dbviewer/compare/v1.4.2...v1.5.0
 [1.4.2]: https://github.com/kevalgangani/dbviewer/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/kevalgangani/dbviewer/compare/v1.4.0...v1.4.1
