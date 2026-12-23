@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry2.outputs.page_url || steps.retry1.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,5 +57,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-      - id: deployment
+      # GitHub sometimes can't find the artifact right after its upload ("No artifacts named
+      # github-pages"), so a failed deploy waits and tries again. Only the last try can fail the job.
+      - name: Deploy
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy (second try)
+        id: retry1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before the last try
+        if: steps.retry1.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy (last try)
+        id: retry2
+        if: steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v5
